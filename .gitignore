@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env.local
+.vite/
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# Claude internal memory (not for the shared repo)
+memory/
+
+# Rust backend
+backend/target/
+backend/Cargo.lock
+
+# Extracted firmware is binary material — don't commit it
+firmware/extracted/
+firmware/*.bin

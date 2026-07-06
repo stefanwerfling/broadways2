@@ -1,0 +1,9 @@
+# Default toolchain for host development (cargo run / test / clippy).
+# The MIPS build additionally needs nightly with `rust-src`:
+#
+#   rustup toolchain install nightly --component rust-src
+#   ./build-mips.sh  # uses +nightly automatically
+#
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

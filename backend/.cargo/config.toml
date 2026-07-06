@@ -1,0 +1,23 @@
+# Cross-compile configuration for PCTV Broadway (MIPS32r2 little-endian).
+#
+# `mipsel-unknown-linux-musl` has been Tier 3 since Rust 1.72, so no prebuilt
+# std/core artifacts are available. We build std ourselves with
+# -Zbuild-std=std,panic_abort. That needs nightly and
+# `rustup component add rust-src --toolchain nightly`.
+#
+# Toolchain prerequisite: musl-cross-make has installed mipsel-linux-musl-gcc
+# (see backend/README.md → Cross-compile).
+
+[target.mipsel-unknown-linux-musl]
+linker = "mipsel-linux-musl-gcc"
+ar     = "mipsel-linux-musl-ar"
+rustflags = [
+  "-C", "target-cpu=mips32r2",
+  "-C", "target-feature=+soft-float",
+  "-C", "link-arg=-static",
+  "-C", "relocation-model=static",
+]
+
+[unstable]
+build-std = ["std", "panic_abort"]
+build-std-features = ["panic_immediate_abort"]

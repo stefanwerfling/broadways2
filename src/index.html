@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Broadway HD-S2</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app" class="app" data-state="loading">
+      <aside class="sidebar" aria-label="Channel list">
+        <header class="sidebar__header">
+          <h1 class="sidebar__title">Broadway</h1>
+          <select id="channelListSelect" class="sidebar__select" aria-label="Select channel list"></select>
+        </header>
+        <input
+          id="channelFilter"
+          class="sidebar__filter"
+          type="search"
+          placeholder="Search…"
+          aria-label="Filter channels"
+        />
+        <ul id="channelList" class="channelList" role="listbox" aria-label="Channels"></ul>
+      </aside>
+
+      <main class="player" aria-label="Video output">
+        <div class="player__stage">
+          <video id="video" class="player__video" playsinline controls></video>
+          <div id="playerOverlay" class="player__overlay">
+            <p class="player__hint">Pick a channel from the list.</p>
+          </div>
+        </div>
+        <div class="player__info">
+          <div class="player__now">
+            <span id="nowChannel" class="player__channel">—</span>
+            <span id="nowShow" class="player__show"></span>
+          </div>
+          <div class="player__diag" id="diag" aria-live="polite"></div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
